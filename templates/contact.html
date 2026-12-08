@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Coffee Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+    <body>
+    <div class="body">
+
+        <header>
+            <div>
+                <img src="{{ url_for('static', filename='icon-png.webp') }}" alt="logo">
+            </div>
+            <div>
+                <ul>
+                   <li><a href="{{ url_for('home') }}">HOME</a></li>
+                   <li><a href="{{ url_for('about') }}">ABOUT</a></li>
+                  <li><a href="{{ url_for('services') }}">SERVICES</a></li>
+                  <li><a href="{{ url_for('contact') }}" class="active">CONTACT US</a></li>
+                </ul>
+            </div>
+            <div>
+    <ul>
+        <li>
+            <a href="{{ url_for('menu') }}">MENU</a>
+        </li>
+
+        <li class="order-now">
+            <a href="{{ url_for('order') }}">CART</a>
+        </li>
+    </ul>
+</div>
+        </header>
+
+        <div class="sec5">
+            <h1>CONTACT US</h1>
+            <div class="container">
+                <div>
+                    <h3>EMAIL</h3>
+                    <p>masxxma@gmail.com</p>
+                    <h3>PHONE</h3>
+                    <p>9820140675</p>
+                    <h3>ADDRESS</h3>
+                    <p><pre>
+123 Web Design Street,  
+Creative Layout Avenue,  
+Mumbai, Maharashtra 400001.
+                    </pre></p>
+                </div>
+                <div>
+                    <form action="/submit" method="POST">
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="text" name="username" placeholder="User Name" required>
+    <input type="email" name="email" placeholder="EMAIL" required>
+    <input type="password" name="password" placeholder="Password" required>
+
+    <button type="submit" class="btn-1">Submit Form</button>
+</form>
+                </div>
+                <div></div>
+                <div>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- closing .body -->
+</body>
+
+</html>

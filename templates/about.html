@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="shortcut icon" href="./icon-png.webp" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Shop | About</title>
+</head>
+
+<body>
+    <div class="body">
+
+        <!-- HEADER (same as index) -->
+        <header>
+            <div>
+                <img src="{{ url_for('static', filename='icon-png.webp') }}" alt="logo">
+            </div>
+
+            <div>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">HOME</a></li>
+                    <li class="btn-1"><a href="{{ url_for('about') }}">ABOUT</a></li>
+                    <li><a href="{{ url_for('services') }}">SERVICES</a></li>
+                    <li><a href="{{ url_for('contact') }}">CONTACT US</a></li>
+                </ul>
+            </div>
+
+            <div>
+    <ul>
+        <li>
+            <a href="{{ url_for('menu') }}">MENU</a>
+        </li>
+
+        <li class="order-now">
+            <a href="{{ url_for('order') }}">CART</a>
+        </li>
+    </ul>
+</div>
+        </header>
+
+        <!-- ABOUT SECTION -->
+        <div class="sec3">
+            <div>
+               <img src="{{ url_for('static', filename='cup1.png') }}" alt="cup">
+            </div>
+
+            <div>
+                <h1>ABOUT US</h1>
+                <p id="about-text">
+    Welcome to our space — designed with simplicity, clarity, and a touch of modern aesthetics.
+    This website focuses on delivering well-structured content with a smooth and responsive layout.
+    Every section is crafted to feel calm, clean, and easy to navigate.
+    We believe in minimal design, meaningful information, and a pleasant user experience.
+
+    <span id="more-text">
+        Our goal is to deliver well-structured information with a layout that feels light and refreshing.
+        We believe that design should not only look good, but also make you feel comfortable while exploring.
+        That’s why this website is fully responsive, user-friendly, and created with meaningful attention to detail.
+
+        Here, you’ll find content that is simple, helpful, and designed with care.
+        We’re constantly working to improve and bring you a better experience every time you visit.
+
+        Thank you for being here we hope this space feels warm, peaceful, and easy to connect with.
+    </span>
+</p>
+
+<button class="btn-1" id="read-more-btn" onclick="toggleReadMore()">
+    Read More
+</button>
+            </div>
+        </div>
+
+    </div>
+<script>
+function toggleReadMore() {
+
+    let moreText = document.getElementById("more-text");
+    let button = document.getElementById("read-more-btn");
+
+    if (moreText.style.display === "inline") {
+        moreText.style.display = "none";
+        button.innerText = "Read More";
+    } else {
+        moreText.style.display = "inline";
+        button.innerText = "Read Less";
+    }
+}
+</script>
+</body>
+</html>

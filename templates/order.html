@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Order | Coffee Shop</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="body">
+
+    <header>
+
+        <div>
+            <img src="{{ url_for('static', filename='icon-png.webp') }}"
+                 alt="logo">
+        </div>
+
+        <div>
+            <ul>
+                <li>
+                    <a href="{{ url_for('home') }}">HOME</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('about') }}">ABOUT</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('services') }}">SERVICES</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('contact') }}">CONTACT US</a>
+                </li>
+            </ul>
+        </div>
+
+        <div>
+            <ul>
+                <li>
+                    <a href="{{ url_for('menu') }}">MENU</a>
+                </li>
+
+                <li class="btn-1">
+    <a href="{{ url_for('order') }}">CART</a>
+</li>
+            </ul>
+        </div>
+
+    </header>
+
+
+    <div class="order-page">
+
+        <h1>YOUR CART</h1>
+
+        <p>
+            Review your selected items before placing your order.
+        </p>
+
+        <div id="order-items"></div>
+
+        <h2 id="total">Total: ₹0</h2>
+
+        <button class="order-btn" onclick="placeOrder()">
+            PLACE ORDER
+        </button>
+
+    </div>
+
+</div>
+<div id="name-popup" class="popup-overlay">
+
+    <div class="popup-box">
+
+        <h2>Place Your Order ☕</h2>
+
+        <p>Please enter your name</p>
+
+        <input
+            type="text"
+            id="customer-name"
+            placeholder="Your Name"
+        >
+
+        <p id="name-error"></p>
+
+        <div class="popup-buttons">
+            <button onclick="submitOrder()">PLACE ORDER</button>
+            <button onclick="closePopup()">CANCEL</button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<div id="message-popup" class="popup-overlay">
+
+    <div class="popup-box">
+
+        <h2>Order Confirmed ☕</h2>
+
+        <p id="message-text"></p>
+
+        <button onclick="closeMessage()">OK</button>
+
+    </div>
+
+</div>
+
+<script>
+
+let orders = JSON.parse(localStorage.getItem("currentOrder")) || [];
+
+let orderItems = document.getElementById("order-items");
+let total = document.getElementById("total");
+
+let grandTotal = 0;
+
+
+// Display all cart items
+if (orders.length > 0) {
+
+    orderItems.innerHTML = "";
+
+    orders.forEach(function(order, index) {
+
+        let itemTotal = order.price * order.quantity;
+
+        grandTotal += itemTotal;
+
+        orderItems.innerHTML += `
+            <div>
+                <h2>${order.name}</h2>
+                <p>Price: ₹${order.price}</p>
+                <p>Quantity: ${order.quantity}</p>
+                <p>Subtotal: ₹${itemTotal}</p>
+            </div>
+        `;
+
+    });
+
+    total.innerText = "Total: ₹" + grandTotal;
+
+}
+
+
+function placeOrder() {
+
+    if (orders.length === 0) {
+        showMessage("Your cart is empty.");
+        return;
+    }
+
+    document.getElementById("name-popup").classList.add("show");
+}
+
+
+function submitOrder() {
+
+    let name = document.getElementById("customer-name").value.trim();
+
+    if (!name) {
+        document.getElementById("name-error").innerText =
+            "Please enter your name.";
+        return;
+    }
+
+    let form = document.createElement("form");
+
+    form.method = "POST";
+    form.action = "{{ url_for('place_order') }}";
+
+    form.innerHTML = `
+        <input type="hidden" name="name" value="${name}">
+        <input type="hidden" name="orders" value='${JSON.stringify(orders)}'>
+    `;
+
+    document.body.appendChild(form);
+
+    form.submit();
+}
+
+
+function closePopup() {
+    document.getElementById("name-popup").classList.remove("show");
+}
+
+
+function showMessage(message) {
+    document.getElementById("message-text").innerText = message;
+    document.getElementById("message-popup").classList.add("show");
+}
+
+
+function closeMessage() {
+    document.getElementById("message-popup").classList.remove("show");
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Menu | Coffee Shop</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="shortcut icon"
+          href="{{ url_for('static', filename='icon-png.webp') }}"
+          type="image/x-icon">
+</head>
+
+<body>
+<div id="notification"></div>
+<div class="body">
+
+    <!-- HEADER -->
+    <header>
+
+        <div>
+            <img src="{{ url_for('static', filename='icon-png.webp') }}"
+                 alt="logo">
+        </div>
+
+        <div>
+            <ul>
+                <li>
+                    <a href="{{ url_for('home') }}">HOME</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('about') }}">ABOUT</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('services') }}">SERVICES</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('contact') }}">CONTACT US</a>
+                </li>
+            </ul>
+        </div>
+
+        <div>
+    <ul>
+        <li>
+            <a href="{{ url_for('menu') }}">MENU</a>
+        </li>
+
+        <li class="btn-1">
+            <a href="{{ url_for('order') }}">CART</a>
+        </li>
+    </ul>
+</div>
+    </header>
+
+
+    <!-- MENU -->
+    <div class="menu-page">
+
+        <h1>OUR MENU</h1>
+
+        <p class="menu-subtitle">
+            Choose your favourite coffee
+        </p>
+
+
+        <!-- AMERICANO -->
+        <div class="menu-item">
+
+            <div class="menu-info">
+                <h2>Americano</h2>
+
+                <p>
+                    Espresso with hot water for a rich and smooth taste.
+                </p>
+
+                <h3>₹130</h3>
+
+                <div class="quantity">
+                    <button onclick="changeQuantity('americano', -1)">−</button>
+
+                    <span id="americano-qty">0</span>
+
+                    <button onclick="changeQuantity('americano', 1)">+</button>
+                </div>
+
+                <button class="order-btn"
+                        onclick="addToOrder('Americano', 130, 'americano')">
+                    ADD TO ORDER
+                </button>
+            </div>
+
+            <div class="menu-image">
+                <img src="{{ url_for('static', filename='americano.png') }}"
+                     alt="Americano">
+            </div>
+
+        </div>
+
+
+        <!-- LATTE -->
+<div class="menu-item reverse">
+
+    <div class="menu-info">
+        <h2>Latte</h2>
+
+        <p>
+            Smooth espresso blended with steamed milk and light foam.
+        </p>
+
+        <h3>₹240</h3>
+
+        <div class="quantity">
+            <button onclick="changeQuantity('latte', -1)">−</button>
+
+            <span id="latte-qty">0</span>
+
+            <button onclick="changeQuantity('latte', 1)">+</button>
+        </div>
+
+        <button class="order-btn"
+                onclick="addToOrder('Latte', 240, 'latte')">
+            ADD TO ORDER
+        </button>
+    </div>
+
+    <div class="menu-image">
+        <img src="{{ url_for('static', filename='latte.png') }}"
+             alt="Latte">
+    </div>
+
+</div>
+        <!-- CAPPUCCINO -->
+        <div class="menu-item">
+
+            <div class="menu-info">
+                <h2>Cappuccino</h2>
+
+                <p>
+                    Espresso with steamed milk and a rich layer of foam.
+                </p>
+
+                <h3>₹220</h3>
+
+                <div class="quantity">
+                    <button onclick="changeQuantity('cappuccino', -1)">−</button>
+
+                    <span id="cappuccino-qty">0</span>
+
+                    <button onclick="changeQuantity('cappuccino', 1)">+</button>
+                </div>
+
+                <button class="order-btn"
+                        onclick="addToOrder('Cappuccino', 220, 'cappuccino')">
+                    ADD TO ORDER
+                </button>
+            </div>
+
+            <div class="menu-image">
+                <img src="{{ url_for('static', filename='cappuccino.png') }}"
+                     alt="Cappuccino">
+            </div>
+
+        </div>
+
+
+        <!-- MOCHA -->
+<div class="menu-item reverse">
+
+    <div class="menu-info">
+        <h2>Mocha</h2>
+
+        <p>
+            Espresso combined with chocolate and creamy steamed milk.
+        </p>
+
+        <h3>₹250</h3>
+
+        <div class="quantity">
+            <button onclick="changeQuantity('mocha', -1)">−</button>
+
+            <span id="mocha-qty">0</span>
+
+            <button onclick="changeQuantity('mocha', 1)">+</button>
+        </div>
+
+        <button class="order-btn"
+                onclick="addToOrder('Mocha', 250, 'mocha')">
+            ADD TO ORDER
+        </button>
+    </div>
+
+    <div class="menu-image">
+        <img src="{{ url_for('static', filename='mocha.png') }}"
+             alt="Mocha">
+    </div>
+
+</div>
+
+        <!-- ESPRESSO -->
+        <div class="menu-item">
+
+            <div class="menu-info">
+                <h2>Espresso</h2>
+
+                <p>
+                    A strong, rich and concentrated coffee with bold flavour.
+                </p>
+
+                <h3>₹150</h3>
+
+                <div class="quantity">
+                    <button onclick="changeQuantity('espresso', -1)">−</button>
+
+                    <span id="espresso-qty">0</span>
+
+                    <button onclick="changeQuantity('espresso', 1)">+</button>
+                </div>
+
+                <button class="order-btn"
+                        onclick="addToOrder('Espresso', 150, 'espresso')">
+                    ADD TO ORDER
+                </button>
+            </div>
+
+            <div class="menu-image">
+                <img src="{{ url_for('static', filename='espresso.png') }}"
+                     alt="Espresso">
+            </div>
+
+        </div>
+
+
+        <!-- COLD COFFEE -->
+<div class="menu-item reverse">
+
+    <div class="menu-info">
+        <h2>Cold Coffee</h2>
+
+        <p>
+            Chilled, creamy and refreshing coffee served cold.
+        </p>
+
+        <h3>₹170</h3>
+
+        <div class="quantity">
+            <button onclick="changeQuantity('coldcoffee', -1)">−</button>
+
+            <span id="coldcoffee-qty">0</span>
+
+            <button onclick="changeQuantity('coldcoffee', 1)">+</button>
+        </div>
+
+        <button class="order-btn"
+                onclick="addToOrder('Cold Coffee', 170, 'coldcoffee')">
+            ADD TO ORDER
+        </button>
+    </div>
+
+    <div class="menu-image">
+        <img src="{{ url_for('static', filename='coldcoffee.png') }}"
+             alt="Cold Coffee">
+    </div>
+
+</div>
+            
+               
+    </div>
+
+</div>
+
+
+<script>
+
+let quantities = {
+    americano: 0,
+    latte: 0,
+    cappuccino: 0,
+    mocha: 0,
+    espresso: 0,
+    coldcoffee: 0
+};
+// Load existing cart quantities when returning to the menu
+let savedOrder = JSON.parse(localStorage.getItem("currentOrder"));
+
+if (Array.isArray(savedOrder)) {
+
+    savedOrder.forEach(order => {
+
+        let item = order.name.toLowerCase().replace(" ", "");
+
+        if (item === "coldcoffee") {
+            quantities.coldcoffee = order.quantity;
+        } else {
+            quantities[item] = order.quantity;
+        }
+
+    });
+
+    for (let item in quantities) {
+
+        let quantityElement =
+            document.getElementById(item + "-qty");
+
+        if (quantityElement) {
+            quantityElement.innerText = quantities[item];
+        }
+
+    }
+}
+
+
+function changeQuantity(item, change) {
+
+    quantities[item] += change;
+
+    if (quantities[item] < 0) {
+        quantities[item] = 0;
+    }
+
+    document.getElementById(item + "-qty").innerText =
+        quantities[item];
+}
+
+
+function addToOrder(name, price, item) {
+
+    let quantity = quantities[item];
+
+    if (quantity === 0) {
+        showNotification("Please select a quantity first!");
+        return;
+    }
+
+    // Get existing cart
+    let savedOrder = JSON.parse(localStorage.getItem("currentOrder"));
+
+let orders = Array.isArray(savedOrder)
+    ? savedOrder
+    : (savedOrder ? [savedOrder] : []);
+
+    // Check if item already exists
+    let existingItem = orders.find(order => order.name === name);
+
+    if (existingItem) {
+
+    // Update the cart quantity to match the menu quantity
+    existingItem.quantity = quantity;
+
+}
+ else {
+
+        // Add a new item to the cart
+        orders.push({
+            name: name,
+            price: price,
+            quantity: quantity
+        });
+    }
+
+    // Save updated cart
+    localStorage.setItem("currentOrder", JSON.stringify(orders));
+
+    showNotification(name + " × " + quantity + " added to your order!");
+}
+
+
+function showNotification(message) {
+
+    let notification = document.getElementById("notification");
+
+    notification.innerText = "☕ " + message;
+
+    notification.classList.add("show");
+
+    setTimeout(function() {
+        notification.classList.remove("show");
+    }, 2500);
+}
+
+</script>
+</body>
+</html>
